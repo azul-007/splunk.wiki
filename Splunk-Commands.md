@@ -74,7 +74,7 @@ Splunk Commands
     - Count all the events in the Buttercup games weblogs where a customer action occurs and compare it with the total.
     - index=web sourcetype=access_combined | stats count(action) as ActionEvents, count as “Total Events”
  
-** Distinct Count**
+**Distinct Count**
     - Display # of distinct game titles for sale by vendors..
     - index=web sourcetype=vendor_sales | stats dc(product_name) as “Number of gamers for sale by vendors” by sale_price
 
