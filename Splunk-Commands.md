@@ -1,16 +1,13 @@
 Splunk Commands
 
 **Table**
-- This command will only display the JSession ID, price and product name
-	
-	index=web sourcetype=access* status=200 product_name=* | table JSESSIONID,price,product_name
+* This command will only display the JSession ID, price and product name
+* index=web sourcetype=access* status=200 product_name=* | table JSESSIONID,price,product_name
 
 
 **Rename**
-- This command is used to rename fields. If using a phrase as a new field name, wrap the new name in quotes
-
-	index=web sourcetype=access* status=200 product_name=* | table JSESSIONID,price,product_name | 
-	rename JSESSIONID as “User Session”
+* This command is used to rename fields. If using a phrase as a new field name, wrap the new name in quotes
+* index=web sourcetype=access* status=200 product_name=* | table JSESSIONID,price,product_name | rename JSESSIONID as “User Session”
 
 **Dedup**
 - Removes events with duplicate values
@@ -68,34 +65,36 @@ Splunk Commands
 - Some commands are: distinct, distinct count, sum, avg, list, values
 
 **Count**
-    - Find the total numbe # of vendor sales..
-        - index=sales sourcetype=vendor_sales | stats count as “Total Sells By Vendors” by product_name, categoryId, sale_price
-    - Get the total # of events where a given field is present by using that field as an argument in the count function…
-    - Count all the events in the Buttercup games weblogs where a customer action occurs and compare it with the total.
-    - index=web sourcetype=access_combined | stats count(action) as ActionEvents, count as “Total Events”
+* Find the total numbe # of vendor sales..
+* index=sales sourcetype=vendor_sales | stats count as “Total Sells By Vendors” by product_name, categoryId, sale_price
+* Get the total # of events where a given field is present by using that field as an argument in the count function…
+* Count all the events in the Buttercup games weblogs where a customer action occurs and compare it with the total.
+* index=web sourcetype=access_combined | stats count(action) as ActionEvents, count as “Total Events”
  
 **Distinct Count**
-    - Display # of distinct game titles for sale by vendors..
-    - index=web sourcetype=vendor_sales | stats dc(product_name) as “Number of gamers for sale by vendors” by sale_price
+* Display # of distinct game titles for sale by vendors..
+* index=web sourcetype=vendor_sales | stats dc(product_name) as “Number of gamers for sale by vendors” by sale_price
 
  **Sum**
-    - Get the sum of all sales for each product
-    - index=web sourcetype=vendor_sales | stats count as “Units Sold” sum(price) as “Gross Sales“ by product_name
- **Avg**
-    - Find the average selling price of games sold by vendor
-    - index=web sourcetype=vendor_sales | stats avg(sale_price) as “Average Selling Price” by product_name
- **List**
-    - Lists all values for a given field.
-    - index=bcgassets sourcetype=asset_list | stats list(Asset) as “company assets” by Employee
+ * Get the sum of all sales for each product
+ * index=web sourcetype=vendor_sales | stats count as “Units Sold” sum(price) as “Gross Sales“ by product_name
+ 
+**Avg**
+ * Find the average selling price of games sold by vendor
+ * index=web sourcetype=vendor_sales | stats avg(sale_price) as “Average Selling Price” by product_name
+
+**List**
+ * Lists all values for a given field.
+ * index=bcgassets sourcetype=asset_list | stats list(Asset) as “company assets” by Employee
 
  **Value**
-    - Returns unique values…display a list of sites each user has visited..
-    - index=network sourcetype=cisco_wsa_squid | stats values(s_hostname) by cs_username
+ * Returns unique values…display a list of sites each user has visited..
+ * index=network sourcetype=cisco_wsa_squid | stats values(s_hostname) by cs_username
 
 **Lookups**
-- Lookups allow you to add other fields and values to your events not included in the indexed data.
+*  Lookups allow you to add other fields and values to your events not included in the indexed data.
     - csv files, scripts, geospatial data
-- To create a lookup file: define a lookup table and define the lookup.
-- Lookup files are case sensitive.
-- To verify a look up is working pipe the file into the inputlookup command
-    - index=web sourcetype=access_combined NOT status=200 | lookup http_status code as status, OUTPUT code as “HTTP Code”, description as “HTTP Description”
+*  To create a lookup file: define a lookup table and define the lookup.
+*  Lookup files are case sensitive.
+*  To verify a look up is working pipe the file into the inputlookup command
+* index=web sourcetype=access_combined NOT status=200 | lookup http_status code as status, OUTPUT code as “HTTP Code”, description as “HTTP Description”
